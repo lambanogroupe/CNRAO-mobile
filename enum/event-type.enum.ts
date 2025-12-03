@@ -1,0 +1,15 @@
+export enum EventTypeEnum {
+  Palpation = "Palpation",
+  Regle = "Regle",
+  Depistage = "Depistage",
+  Mammographie = "Mammographie",
+  save = "save",
+  RendezVous = "RendezVous",
+  PSA = "PSA",
+  Urologie = "Urologie",
+  Echoggraphie = "Echoggraphie",
+  Rapport = "Rapport",
+  AutoHPV = "AutoHPV",
+  InspectionVisuelle = "InspectionVisuelle",
+  Frottis = "Frottis",
+}

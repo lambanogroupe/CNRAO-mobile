@@ -1,0 +1,76 @@
+import { useFonts } from "expo-font";
+import * as SplashScreen from "expo-splash-screen";
+import { useCallback, useEffect, useState } from "react";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet
+} from "react-native";
+import "react-native-get-random-values";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { Provider } from "react-redux";
+import Store from "../Store/configStore";
+import MainComponent from "../component/main-component/main-component";
+import { NotificationContext } from "../context/notfication.context";
+import { AlertNotificationInterface } from "../interface/alert-notification.interrface";
+import { PopUpNotificationInterface } from "../interface/pop-up-notification.interface";
+// import { schema } from "./data-base/db";
+import { RealmProvider } from "@realm/react";
+import { schema } from "../data-base/db";
+
+export default function App() {
+  const [fontsLoaded] = useFonts({
+    "roboto-slab": require("../assets/fonts/roboto-slab.ttf"),
+  });
+  const [createAlertNotification, setCreateAlertNotification] = useState<
+    (params: AlertNotificationInterface) => {}
+  >((params: AlertNotificationInterface) => {});
+
+  const [createPopUpNotification, setCreatePopUpNotification] = useState<
+    (params: PopUpNotificationInterface) => {}
+  >((params: PopUpNotificationInterface) => {});
+
+  useEffect(() => {}, []);
+
+  const onLayoutRootView = useCallback(async () => {
+    if (fontsLoaded) {
+      await SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded]);
+
+  if (!fontsLoaded) {
+    return null;
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.container} onLayout={onLayoutRootView}>
+          <RealmProvider schema={schema} schemaVersion={14}>
+            <Provider store={Store}>
+                <NotificationContext.Provider
+                  value={{
+                    setAlertNotification: setCreateAlertNotification,
+                    createAlertNotifcation: createAlertNotification,
+                    createPopUpNotification: createPopUpNotification,
+                    setCreatePopUpNotification: setCreatePopUpNotification,
+                  }}
+                >
+                  <MainComponent></MainComponent>
+                </NotificationContext.Provider>
+            </Provider>
+          </RealmProvider>
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});

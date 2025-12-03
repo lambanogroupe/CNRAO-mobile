@@ -1,0 +1,26 @@
+export enum SubjectEnum {
+  Mammogaphie = "Mammogaphie",
+  Profile = "Profile",
+  Depistage = "Depistage",
+  Palpation = "Palpation",
+  Regle = "Regle",
+  Calendrier = "Calendrier",
+  Suivi = "Suivi",
+  Notification = "Notification",
+  RendezVous = "RendezVous",
+  calcule = "calcul",
+  centreHome = "centreHome",
+  centreFemme = "centreFemme",
+  centreHomecol = "centreHomecol",
+  centreCol = "centreCol",
+
+  change = "change",
+  changef = "changef",
+  CancerSein = "CancerSein",
+  CancerProstate = "CancerProstate",
+  CancerColUlterus = "CancerColUlterus",
+  CancerRectum = "CancerRectum",
+  AutoHPV="AutoHPV",
+  InspectionVisuelle="InspectionVisuelle",
+  Frottis="Frottis"
+}

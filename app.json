@@ -1,42 +1,71 @@
 {
   "expo": {
-    "name": "lambano-cnrao",
-    "slug": "lambano-cnrao",
-    "version": "1.0.0",
+    "name": "CNRAO Stop Cancer",
+    "slug": "stopcancer",
+    "version": "8.0.8",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "lambanocnrao",
-    "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "scheme": "cnraostopcancer",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "ci.cnraostopcancer.www",
+      "buildNumber": "75",
+      "package": "ci.cnrao_stop_cancer.www",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "versionCode": 75,
+      "package": "ci.cnrao_stop_cancer.www"
     },
+    "watchIgnorePatterns": [
+      "node_modules",
+      ".git",
+      "scripts",
+      "docs",
+      "assets/images/heavy"
+    ],
     "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/icon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "16a8f08b-515f-41c7-a078-34c79d37c620"
+      }
     },
     "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+      "expo-font",
+      "expo-video"
+    ]
+  },
+  "plugins": [
+    [
+      "expo-build-properties",
+      {
+        "android": {
+          "usesCleartextTraffic": true
         }
-      ]
+      }
     ],
-    "experiments": {
-      "typedRoutes": true
-    }
-  }
+    [
+      "onesignal-expo-plugin",
+      {
+        "mode": "development"
+      }
+    ]
+  ]
 }
